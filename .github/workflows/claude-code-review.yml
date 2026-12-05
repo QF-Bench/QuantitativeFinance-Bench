@@ -35,3 +35,7 @@ jobs:
             If the code looks good, do nothing.
           claude_args: |
             --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*)"
+
+      - name: Report Claude review failure category
+        if: failure() && steps.claude-review.outcome == 'failure'
+        run: python3 -I .github/scripts/report_claude_review_failure.py
