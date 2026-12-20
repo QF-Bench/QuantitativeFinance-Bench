@@ -12,14 +12,6 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
-    # Use the API key only for the first test update from each reviewed commit.
-    env:
-      REVIEW_API_TRIAL: >-
-        ${{ github.event.action == 'synchronize' && github.run_attempt == 1 &&
-           github.actor == 'PQCat' && github.event.pull_request.user.login == 'PQCat' &&
-           ((github.event.number == 241 && github.event.before == 'be80d8c9f16ceb7fe1bfb7549c410398d8490612') ||
-           (github.event.number == 239 && github.event.before == '5e06aeab06189293d31ea7615294157832ed6737') ||
-           (github.event.number == 240 && github.event.before == 'b19e856d71d6992a2da5a466b3458c364ed4b71b')) }}
     permissions:
       contents: read
       pull-requests: write
@@ -36,8 +28,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          anthropic_api_key: ${{ env.REVIEW_API_TRIAL == 'true' && secrets.ANTHROPIC_API_KEY || '' }}
-          claude_code_oauth_token: ${{ env.REVIEW_API_TRIAL != 'true' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
@@ -46,7 +37,6 @@ jobs:
             (bugs, security, performance). Do not post a summary comment.
             If the code looks good, do nothing.
           claude_args: |
-            ${{ env.REVIEW_API_TRIAL == 'true' && '--max-budget-usd 2.00' || '' }}
             --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*)"
 
       - name: Report Claude review failure category
