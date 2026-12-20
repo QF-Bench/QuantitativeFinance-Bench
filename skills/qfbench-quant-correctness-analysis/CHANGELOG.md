@@ -1,5 +1,10 @@
 # Revision history
 
+## 4.1.1 — 2026-12-20
+
+- Added a professional judgment test for concise manager briefs. Reviewers assess competing interpretations against the mandate and grading consequences, including on successful blind attempts.
+- Applied the same distinction to trial diagnosis. Trial schema 4.0, task report 1.0 and historical results remain unchanged. Generate fresh review requests for the revised policy.
+
 ## 4.1 — 2026-11-15
 
 - Added a general task-review route that works without an existing candidate, reward, benchmark identity or harness.

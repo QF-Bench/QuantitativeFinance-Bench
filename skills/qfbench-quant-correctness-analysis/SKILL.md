@@ -43,7 +43,9 @@ For each material output identify the model/payoff, measure, funding, timing, un
 
 Assess whether solving the task exercises its claimed quantitative skill and whether the outputs support its stated conclusion. Look for degenerate solutions, answer leakage, unsupported interpretations and missing constraints. A simple exercise can be good for its purpose; administrative burden or hidden conventions do not establish useful difficulty. Use the [task-quality criteria](references/task-review.md#task-quality).
 
-Allow equivalent mathematics and valid representations within the contract. A particular algorithm or random-call sequence is binding only when actually required and sufficiently specified. Assess consequential ambiguity against the complete context and standard domain knowledge; do not demand every derivation or solver choice be supplied.
+Allow equivalent mathematics and valid representations within the contract. A particular algorithm or random-call sequence is binding only when actually required and sufficiently specified.
+
+For QF-Bench, read the brief as a manager's assignment to an experienced quant working under a deadline. Preserve decisions that test professional judgment. Identify the constraint that supports an inference and test the strongest competing interpretation. When two financially defensible readings survive and materially change a required result or score, clarify the minimum necessary constraint or let the grader accept both where discretion is intended. Apply the [professional judgment test](references/task-review.md#professional-judgment) even when a blind solver matches the reference.
 
 ### 3. Verify finance, mathematics and numerics independently
 
@@ -85,4 +87,4 @@ Use local tools/app agents under the active execution policy. Do not run separat
 
 ## Compatibility
 
-Package 4.1 adds task review and quality assessment while preserving trial schema **4.0** and its ten keys. The separate task-review report is version **1.0** and is not imported by trial scripts. Preserve historical labels/calibration; policy changes require refreshed evidence requests. See [CALIBRATION.md](CALIBRATION.md) and [CHANGELOG.md](CHANGELOG.md).
+Package 4.1.1 refines the professional judgment criteria for task review and trial diagnosis. Trial schema **4.0** and its ten keys are unchanged. The separate task-review report is version **1.0** and is not imported by trial scripts. Preserve historical labels/calibration. Policy changes require refreshed evidence requests. See [CALIBRATION.md](CALIBRATION.md) and [CHANGELOG.md](CHANGELOG.md).

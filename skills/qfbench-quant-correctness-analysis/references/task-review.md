@@ -27,6 +27,16 @@ Assess fitness for the stated purpose with concrete evidence. Do not substitute 
 
 Apply relevant dimensions and explain inapplicability. Do not demand maximum realism, advanced models or harder mathematics universally. Simplified tasks can be high quality. Reproducing an explicitly invalid formula does not make a task sound.
 
+### Professional judgment
+
+For QF-Bench, aim for a brief a manager could give an experienced quant under time pressure. State the objective, available information, binding constraints and deliverables. Leave room to choose methods, derive formulas and handle exceptional cases when those decisions test the intended skill. For other audiences, use the expertise the task assumes.
+
+1. **Read the participant packet first.** Separate what it states from what an experienced quant can infer. For a material omission, identify the financial or mathematical constraint behind the inference and the strongest competing reading. Keep this analysis in the review record and out of the blind solver's instructions.
+2. **Test the choice.** On the supplied data or a small counterexample, vary only that decision. Check which readings respect the mandate and how each affects the required output and score. A different number alone does not make an alternative defensible. A passing submission or agreement with the reference alone does not establish that only one reading is defensible.
+3. **Decide what needs to change.** Preserve the brief when the competing choice violates a binding constraint, or when the task allows discretion and the grader treats valid answers fairly. If multiple defensible readings materially differ and a single answer is required, clarify only the missing constraint. If choice is intentional, check that the grader accepts valid alternatives. Record unresolved disagreements and the evidence needed to settle them.
+
+For example, when a long-only mandate requires risk-based sizing, a nonpositive risk distance gives no usable positive size from the formula. Skipping the entry can demonstrate judgment. Spending all available cash solely because the formula is unusable abandons the risk limit. By contrast, if two permissible day-count conventions give different accrued interest and the grader accepts only one, the convention needs clarification or the grader needs to allow both.
+
 ### Required fixes versus optional improvements
 
 - **Required correction:** demonstrated correctness error, consequential ambiguity, unsupported core claim, infeasibility, missing essential data, leakage invalidating the claimed analysis, or unfair/ineffective assessment of a material requirement. Repair the smallest cause that restores the intended valid task; expected answers may need to change.
@@ -59,7 +69,7 @@ Mark irrelevant checks not applicable with reasons. If a relevant selected core 
 
 Use an agent distinct from the editor/reference reviewer, with fresh context and only instructions and permitted inputs. Record interpretation before coding. Withhold references, hidden tests, earlier attempts, findings, proofs and solution-derived hints. Execute task code in fresh local Docker with recorded limits and network disabled when inputs are local. For non-executable work, preserve independent derivation/interpretation.
 
-Stop execution and seal code, outputs, hashes and metadata before separate grading. Do not give hidden feedback or iterate that blind attempt after grading. Compare sealed interpretation and result with the reference and adjudicate independently. Distinguish completion, timeout, error and collection timing. Candidate correctness does not imply task or grader correctness.
+Stop execution and seal code, outputs, hashes and metadata before separate grading. Do not give hidden feedback or iterate that blind attempt after grading. Compare the sealed interpretation with the participant packet and apply the [professional judgment test](#professional-judgment) to material assumptions on passes and failures. Adjudicate independently of the reference. Distinguish completion, timeout, error and collection timing. Candidate correctness does not imply task or grader correctness.
 
 Docker isolates executed code. Unless verified technical controls exist, host-file restrictions on the agent are instruction-enforced; disclose that limit. App inference is not an offline/free model claim. No separate paid provider calls or key loading under the active no-API policy.
 
