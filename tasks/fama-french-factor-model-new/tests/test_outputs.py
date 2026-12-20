@@ -10,6 +10,21 @@ import numpy as np
 import pandas as pd
 from scipy.stats import f as f_distribution, t as t_distribution
 
+
+def _verified_input(path, digest):
+    from hashlib import sha256
+    from io import BytesIO
+    from pathlib import Path
+
+    path = Path(path)
+    if not path.is_file():
+        raise AssertionError(f"Missing replay input: {path.name}")
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != digest:
+        raise AssertionError(f"Changed replay input: {path.name}")
+    return BytesIO(data)
+
+
 OUTPUT_DIR = Path(os.environ.get('OUTPUT_DIR', '/app/output'))
 
 
@@ -796,8 +811,8 @@ INPUT_DIR = Path("/app")
 
 @lru_cache(maxsize=None)
 def _factor_inputs(input_dir):
-    prices = pd.read_csv(input_dir / "stock_prices.csv", index_col=0, parse_dates=True)
-    factors = pd.read_csv(input_dir / "ff3_factors_daily.csv", index_col=0, parse_dates=True)
+    prices = pd.read_csv(_verified_input(input_dir / "stock_prices.csv", "9990c847605b6194e5ee3993576e8122d94c466054adf96be35c3b4a6a36b235"), index_col=0, parse_dates=True)
+    factors = pd.read_csv(_verified_input(input_dir / "ff3_factors_daily.csv", "f2cb543be4c6c45ae4cd149e90d4d608cf63049d029a23552294274af23966e5"), index_col=0, parse_dates=True)
     returns = prices.pct_change(fill_method=None).iloc[1:]
     common_dates = returns.index.intersection(factors.index)
     tickers = sorted(returns.columns)

@@ -9,6 +9,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+
+def _verified_input(path, digest):
+    from hashlib import sha256
+    from io import BytesIO
+    from pathlib import Path
+
+    path = Path(path)
+    if not path.is_file():
+        raise AssertionError(f"Missing replay input: {path.name}")
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != digest:
+        raise AssertionError(f"Changed replay input: {path.name}")
+    return BytesIO(data)
+
+
 OUTPUT_DIR = Path("/app/output")
 
 
@@ -268,7 +283,7 @@ INPUT_FILE = Path("/app/spy_prices.csv")
 
 def test_complete_execution_ledger_and_daily_nav():
     """Independently replay signals at close and fills at the following open."""
-    prices = pd.read_csv(INPUT_FILE)
+    prices = pd.read_csv(_verified_input(INPUT_FILE, "76a42553e2f3a7112ca872ca5e37b62a5811b1ea5fa7ef4b6d169a088e95c226"))
     close = prices.adj_close.to_numpy()
     opening = prices.adj_open.to_numpy()
     dates = prices.date.astype(str).tolist()

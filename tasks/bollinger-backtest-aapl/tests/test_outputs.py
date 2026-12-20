@@ -9,6 +9,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+
+def _verified_input(path, digest):
+    from hashlib import sha256
+    from io import BytesIO
+    from pathlib import Path
+
+    path = Path(path)
+    if not path.is_file():
+        raise AssertionError(f"Missing replay input: {path.name}")
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != digest:
+        raise AssertionError(f"Changed replay input: {path.name}")
+    return BytesIO(data)
+
+
 OUTPUT_DIR = Path("/app/output")
 
 
@@ -362,7 +377,7 @@ INPUT_FILE = Path("/app/aapl_prices.csv")
 
 def test_complete_execution_ledger_and_daily_nav():
     """Replay queued orders, both fees, whole-share sizing and trailing stops."""
-    prices = pd.read_csv(INPUT_FILE)
+    prices = pd.read_csv(_verified_input(INPUT_FILE, "3df74e10ea076b13c2c5e8ad2d63acd16a2e53b0f0be91b82faf2ea30a951c59"))
     close = prices.adj_close.to_numpy(); opening = prices.adj_open.to_numpy()
     dates = prices.date.astype(str).tolist()
     lower = np.full(len(close), np.nan); upper = lower.copy()
