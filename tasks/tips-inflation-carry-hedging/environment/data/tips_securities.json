@@ -1,0 +1,31 @@
+{
+  "securities": [
+    {
+      "bond_id": "TIPS_5Y_2025",
+      "cusip": "912828ZJ2",
+      "dated_date": "2020-04-15",
+      "maturity_date": "2025-04-15",
+      "coupon_rate": 0.00125,
+      "coupon_frequency": 2,
+      "face_value_usd": 1000000.0
+    },
+    {
+      "bond_id": "TIPS_10Y_2025",
+      "cusip": "912828H45",
+      "dated_date": "2015-01-15",
+      "maturity_date": "2025-01-15",
+      "coupon_rate": 0.0025,
+      "coupon_frequency": 2,
+      "face_value_usd": 1000000.0
+    },
+    {
+      "bond_id": "TIPS_10Y_2030",
+      "cusip": "912828Z37",
+      "dated_date": "2020-01-15",
+      "maturity_date": "2030-01-15",
+      "coupon_rate": 0.00125,
+      "coupon_frequency": 2,
+      "face_value_usd": 1000000.0
+    }
+  ]
+}
