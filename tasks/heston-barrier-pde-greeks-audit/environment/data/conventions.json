@@ -1,0 +1,89 @@
+{
+  "valuation_date": "2024-06-28",
+  "dividend_yield_continuous": 0.0135,
+  "historical_window_returns": 252,
+  "historical_ddof": 1,
+  "historical_annualization_factor": 252,
+  "risk_free_curve": {
+    "pillars": [
+      {
+        "tenor_years": 0.25,
+        "fred_series": "DGS3MO"
+      },
+      {
+        "tenor_years": 1.0,
+        "fred_series": "DGS1"
+      },
+      {
+        "tenor_years": 2.0,
+        "fred_series": "DGS2"
+      }
+    ],
+    "cmt_to_continuous_formula": "r_cc = 2 * ln(1 + y_pct / 200)",
+    "interpolation": "linear_in_tenor_years"
+  },
+  "calibration": {
+    "model": "single_factor_heston",
+    "characteristic_function": "albrecher_2007_branch_cut_free",
+    "objective": "inverse_iv_spread_weighted_iv_rmse",
+    "weight_formula": "w_i = (1 / (iv_ask_i - iv_bid_i)) / sum_j(1 / (iv_ask_j - iv_bid_j))",
+    "mid_price_formula": "mid = 0.5 * (bid + ask)",
+    "parameter_bounds": {
+      "kappa": [
+        0.1,
+        15.0
+      ],
+      "theta": [
+        0.002,
+        0.25
+      ],
+      "sigma_v": [
+        0.05,
+        2.0
+      ],
+      "rho": [
+        -0.98,
+        0.0
+      ],
+      "v0": [
+        0.002,
+        0.25
+      ]
+    }
+  },
+  "pde": {
+    "scheme": "craig_sneyd_adi",
+    "theta_adi": 0.5,
+    "v_max": 0.5,
+    "N_v": 60,
+    "N_t": 120,
+    "continuous_down_out": {
+      "S_min": "barrier",
+      "S_max_mult_S0": 2.2,
+      "N_S": 160
+    },
+    "continuous_up_out": {
+      "S_min_mult_S0": 0.2,
+      "S_max": "barrier",
+      "N_S": 160
+    },
+    "discrete_down_out": {
+      "S_min_mult_S0": 0.2,
+      "S_max_mult_S0": 2.2,
+      "N_S": 160
+    },
+    "upper_v_boundary": "neumann_dV_dv_zero",
+    "rebate_discounting": "at_maturity_R_exp_minus_r_tau",
+    "down_in_pricing": "in_out_parity_V_vanilla_minus_V_down_out_zero_rebate",
+    "interpolation": "bicubic_spline_RectBivariateSpline"
+  },
+  "greeks": {
+    "method": "central_finite_difference_on_pde_surface",
+    "spot_bump_relative": 0.005,
+    "vol_bump_abs_sigma0": 0.005,
+    "sigma0_definition": "sqrt(v0)",
+    "vega_scaling": "per_1pct_vol_point_0.01",
+    "vanna_scaling": "delta_change_per_1pct_vol_point_0.01",
+    "volga_scaling": "vega_change_per_1pct_vol_point_0.0001_d2V_dsigma0_2"
+  }
+}
