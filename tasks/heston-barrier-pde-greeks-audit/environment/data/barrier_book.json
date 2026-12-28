@@ -1,0 +1,68 @@
+{
+  "valuation_date": "2024-06-28",
+  "underlying": "SPX",
+  "contracts": [
+    {
+      "trade_id": "DO_CALL_1Y",
+      "option_type": "call",
+      "barrier_type": "down_and_out",
+      "monitoring": "continuous",
+      "strike": 5460.0,
+      "barrier": 4640.0,
+      "maturity_years": 1.0,
+      "rebate": 50.0,
+      "rebate_timing": "at_maturity",
+      "compute_greeks": true
+    },
+    {
+      "trade_id": "DI_CALL_1Y",
+      "option_type": "call",
+      "barrier_type": "down_and_in",
+      "monitoring": "continuous",
+      "strike": 5460.0,
+      "barrier": 4640.0,
+      "maturity_years": 1.0,
+      "rebate": 0.0,
+      "rebate_timing": "at_maturity",
+      "compute_greeks": false
+    },
+    {
+      "trade_id": "UO_PUT_6M",
+      "option_type": "put",
+      "barrier_type": "up_and_out",
+      "monitoring": "continuous",
+      "strike": 5460.0,
+      "barrier": 6000.0,
+      "maturity_years": 0.5,
+      "rebate": 25.0,
+      "rebate_timing": "at_maturity",
+      "compute_greeks": false
+    },
+    {
+      "trade_id": "DISC_DO_CALL_1Y",
+      "option_type": "call",
+      "barrier_type": "down_and_out",
+      "monitoring": "discrete_monthly",
+      "monitoring_dates_years": [
+        0.0833333333,
+        0.1666666667,
+        0.25,
+        0.3333333333,
+        0.4166666667,
+        0.5,
+        0.5833333333,
+        0.6666666667,
+        0.75,
+        0.8333333333,
+        0.9166666667,
+        1.0
+      ],
+      "strike": 5460.0,
+      "barrier": 4640.0,
+      "maturity_years": 1.0,
+      "rebate": 0.0,
+      "rebate_timing": "at_maturity",
+      "compute_greeks": true
+    }
+  ]
+}
