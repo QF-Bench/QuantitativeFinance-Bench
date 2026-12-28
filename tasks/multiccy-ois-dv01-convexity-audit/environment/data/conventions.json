@@ -1,0 +1,71 @@
+{
+  "valuation_date": "2024-06-28",
+  "schedule_convention": "unadjusted_anniversary_dates_from_valuation_date",
+  "curve_time_day_count": "ACT/365F",
+  "interpolation": "log_linear_discount_factor_in_ACT365F_time_flat_zero_extrapolation",
+  "curves": {
+    "USD_OIS": {
+      "fixed_freq_per_year": 1,
+      "fixed_day_count": "ACT/360",
+      "float_freq_per_year": 1,
+      "float_day_count": "ACT/360",
+      "discount_curve_for_bootstrap": "USD_OIS"
+    },
+    "EUR_OIS": {
+      "fixed_freq_per_year": 1,
+      "fixed_day_count": "ACT/360",
+      "float_freq_per_year": 1,
+      "float_day_count": "ACT/360",
+      "discount_curve_for_bootstrap": "EUR_OIS"
+    },
+    "EUR_6M": {
+      "fixed_freq_per_year": 1,
+      "fixed_day_count": "30E/360",
+      "float_freq_per_year": 2,
+      "float_day_count": "ACT/360",
+      "discount_curve_for_bootstrap": "EUR_OIS"
+    },
+    "JPY_OIS": {
+      "fixed_freq_per_year": 1,
+      "fixed_day_count": "ACT/365F",
+      "float_freq_per_year": 1,
+      "float_day_count": "ACT/365F",
+      "discount_curve_for_bootstrap": "JPY_OIS"
+    }
+  },
+  "usd_csa_discounting": {
+    "formula": "D_ccy_USD_CSA(t) = D_ccy_OIS(t) * exp(-basis_decimal(t) * t)",
+    "basis_interpolation": "linear_in_ACT365F_time_flat_extrapolation",
+    "eur_basis_pair": "EURUSD",
+    "jpy_basis_pair": "USDJPY",
+    "float_leg_projection": "always_project_forwards_from_domestic_index_curve_and_discount_on_USD_CSA_curve"
+  },
+  "fx_conventions": {
+    "EURUSD_series": "DEXUSEU",
+    "EURUSD_quote_unit": "USD_per_1_EUR",
+    "USDJPY_series": "DEXJPUS",
+    "USDJPY_quote_unit": "JPY_per_1_USD"
+  },
+  "risk_and_hedging": {
+    "key_rate_tenors_years": [1, 2, 5, 10, 30],
+    "bump_method": "central_plus_minus_1bp_par_quote_with_full_curve_rebootstrap",
+    "eur_joint_shift": "shift_both_EUR_OIS_and_EUR_6M_par_quotes_simultaneously",
+    "dv01_definition": "0.5 * (PV_usd(+1bp) - PV_usd(-1bp))",
+    "convexity_definition": "PV_usd(+1bp) - 2*PV_usd(0) + PV_usd(-1bp) in USD per bp^2",
+    "usd_hedge_instruments": [
+      {"name": "USD_5Y_PAR_REC", "maturity_years": 5, "direction": "receive_fixed", "fixed_rate_pct": 4.02},
+      {"name": "USD_10Y_PAR_REC", "maturity_years": 10, "direction": "receive_fixed", "fixed_rate_pct": 3.98}
+    ],
+    "large_parallel_shock_bps": 100.0
+  },
+  "cross_margin_var": {
+    "fred_series": ["DGS2", "DGS5", "DGS10", "DGS30", "DEXUSEU", "DEXJPUS"],
+    "window_days": 252,
+    "confidence_level": 0.99,
+    "usd_1y_krd_bucket_mapping": "add_USD_1Y_KRD_to_DGS2_bucket",
+    "usd_parallel_shock_proxy": "0.25 * (dDGS2 + dDGS5 + dDGS10 + dDGS30)",
+    "eur_rate_proxy_beta_on_dDGS5": 0.65,
+    "jpy_rate_proxy_beta_on_dDGS10": 0.25,
+    "var_loss_sign": "positive_number_representing_loss_at_1st_percentile_of_PnL"
+  }
+}

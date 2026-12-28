@@ -1,0 +1,60 @@
+{
+  "valuation_date": "2024-06-28",
+  "collateral_currency": "USD",
+  "swaps": [
+    {
+      "trade_id": "USD_PAY_7Y",
+      "currency": "USD",
+      "index": "USD_OIS",
+      "direction": "pay_fixed",
+      "notional": 50000000.0,
+      "fixed_rate_pct": 4.15,
+      "maturity_years": 7
+    },
+    {
+      "trade_id": "USD_REC_12Y",
+      "currency": "USD",
+      "index": "USD_OIS",
+      "direction": "receive_fixed",
+      "notional": 35000000.0,
+      "fixed_rate_pct": 3.80,
+      "maturity_years": 12
+    },
+    {
+      "trade_id": "EUR_PAY_5Y",
+      "currency": "EUR",
+      "index": "EUR_6M",
+      "direction": "pay_fixed",
+      "notional": 40000000.0,
+      "fixed_rate_pct": 2.95,
+      "maturity_years": 5
+    },
+    {
+      "trade_id": "EUR_REC_10Y",
+      "currency": "EUR",
+      "index": "EUR_6M",
+      "direction": "receive_fixed",
+      "notional": 30000000.0,
+      "fixed_rate_pct": 2.65,
+      "maturity_years": 10
+    },
+    {
+      "trade_id": "JPY_PAY_10Y",
+      "currency": "JPY",
+      "index": "JPY_OIS",
+      "direction": "pay_fixed",
+      "notional": 6000000000.0,
+      "fixed_rate_pct": 0.85,
+      "maturity_years": 10
+    },
+    {
+      "trade_id": "JPY_REC_3Y",
+      "currency": "JPY",
+      "index": "JPY_OIS",
+      "direction": "receive_fixed",
+      "notional": 4500000000.0,
+      "fixed_rate_pct": 0.55,
+      "maturity_years": 3
+    }
+  ]
+}
