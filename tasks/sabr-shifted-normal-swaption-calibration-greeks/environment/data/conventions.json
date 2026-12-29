@@ -1,0 +1,55 @@
+{
+  "valuation_date": "2024-06-28",
+  "fred_diagnostics": {
+    "inner_join_series": ["SOFR", "ECBDFR", "DGS2", "DGS10"],
+    "drop_missing_before_diff": true,
+    "dgs10_vol_window_diffs": 252,
+    "dgs10_vol_ddof": 1,
+    "dgs10_vol_annualization_factor": 252
+  },
+  "ois_curve": {
+    "bootstrap_method": "sequential_par_swap_bootstrap",
+    "interpolation": "log_linear_discount_factor",
+    "anchor_t0_df": 1.0,
+    "fixed_leg_freq": 2,
+    "fixed_leg_dt": 0.5
+  },
+  "sabr_model": {
+    "model": "obloj_2008_shifted_sabr_normal_vol",
+    "beta": 0.5,
+    "shift": 0.03,
+    "atm_tolerance": 1e-10,
+    "calibration_weighting": "bachelier_vega_normalized",
+    "initial_guess_rho": -0.3,
+    "initial_guess_nu": 0.5,
+    "parameter_bounds": {
+      "alpha": [0.001, 0.25],
+      "rho": [-0.95, 0.95],
+      "nu": [0.01, 1.5]
+    }
+  },
+  "density_audit": {
+    "analytic_bl_K_min_offset_above_minus_shift": 0.002,
+    "analytic_bl_K_max_offset_above_F": 0.05,
+    "analytic_bl_dK": 0.0005,
+    "af_sabr_pde": {
+      "model": "hagan_2014_1d_af_shifted_sabr_forward_pde",
+      "F_min": -0.03,
+      "F_max_target": 0.50,
+      "N_z": 200,
+      "N_t": 100,
+      "rannacher_steps": 2
+    },
+    "cms_convexity": {
+      "settlement": "cash_settled_irr_annuity",
+      "fixed_leg_freq": 2,
+      "highlight_pillars": ["5Y10Y", "10Y10Y"]
+    }
+  },
+  "greeks": {
+    "delta_F_bump": 0.0001,
+    "delta_alpha_bump": 0.0001,
+    "par_swap_bump": 0.0001,
+    "delta_method": "bartlett_2006_minimum_variance"
+  }
+}

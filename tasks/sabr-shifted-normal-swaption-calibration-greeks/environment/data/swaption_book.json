@@ -1,0 +1,68 @@
+[
+  {
+    "trade_id": "SWP_1Y5Y_REC_OTM",
+    "pillar": "1Y5Y",
+    "expiry_years": 1.0,
+    "tenor_years": 5.0,
+    "option_type": "receiver",
+    "position": 1,
+    "notional_usd": 25000000.0,
+    "strike": 0.0231,
+    "description": "Long $25M 1Y5Y 150bp OTM Receiver Swaption"
+  },
+  {
+    "trade_id": "SWP_2Y5Y_ATM_STR",
+    "pillar": "2Y5Y",
+    "expiry_years": 2.0,
+    "tenor_years": 5.0,
+    "option_type": "straddle",
+    "position": 1,
+    "notional_usd": 20000000.0,
+    "strike": 0.0378,
+    "description": "Long $20M 2Y5Y ATM Swaption Straddle (1 Payer + 1 Receiver)"
+  },
+  {
+    "trade_id": "SWP_5Y5Y_PAY_OTM",
+    "pillar": "5Y5Y",
+    "expiry_years": 5.0,
+    "tenor_years": 5.0,
+    "option_type": "payer",
+    "position": -1,
+    "notional_usd": 30000000.0,
+    "strike": 0.0488,
+    "description": "Short $30M 5Y5Y 100bp OTM Payer Swaption"
+  },
+  {
+    "trade_id": "SWP_5Y10Y_REC_DEEP",
+    "pillar": "5Y10Y",
+    "expiry_years": 5.0,
+    "tenor_years": 10.0,
+    "option_type": "receiver",
+    "position": 1,
+    "notional_usd": 50000000.0,
+    "strike": 0.0189,
+    "description": "Long $50M 5Y10Y 200bp Deep-OTM Receiver Swaption"
+  },
+  {
+    "trade_id": "SWP_5Y10Y_PAY_ATM",
+    "pillar": "5Y10Y",
+    "expiry_years": 5.0,
+    "tenor_years": 10.0,
+    "option_type": "payer",
+    "position": 1,
+    "notional_usd": 15000000.0,
+    "strike": 0.0389,
+    "description": "Long $15M 5Y10Y ATM Payer Swaption"
+  },
+  {
+    "trade_id": "SWP_10Y10Y_REC_OTM",
+    "pillar": "10Y10Y",
+    "expiry_years": 10.0,
+    "tenor_years": 10.0,
+    "option_type": "receiver",
+    "position": -1,
+    "notional_usd": 40000000.0,
+    "strike": 0.0232,
+    "description": "Short $40M 10Y10Y 150bp OTM Receiver Swaption"
+  }
+]
