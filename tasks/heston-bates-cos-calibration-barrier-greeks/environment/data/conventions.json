@@ -1,0 +1,75 @@
+{
+  "valuation_date": "2024-03-28",
+  "fred_diagnostics": {
+    "inner_join_series": ["SP500", "VIXCLS"],
+    "drop_missing_before_join": true,
+    "return_window_obs": 252,
+    "std_ddof": 1,
+    "annualization_factor": 252,
+    "higher_moments_unbiased": true,
+    "cmt_pillars": {
+      "0.25Y": {"file": "DGS3MO.csv", "column": "DGS3MO", "maturity_years": 0.25},
+      "1Y": {"file": "DGS1.csv", "column": "DGS1", "maturity_years": 1.0},
+      "2Y": {"file": "DGS2.csv", "column": "DGS2", "maturity_years": 2.0}
+    },
+    "cmt_compounding": "semi_annual_bey_to_continuous",
+    "rate_interpolation": "piecewise_linear_flat_extrapolation",
+    "dividend_yield": 0.014
+  },
+  "cos_method": {
+    "characteristic_function": "albrecher_mayer_schoutens_tistaert_2007_bates_1996",
+    "truncation_L": 12.0,
+    "n_terms_calibration": 192,
+    "n_terms_pricing": 256,
+    "cumulants": "exact_bates_c1_c2_c4jump"
+  },
+  "calibration": {
+    "weighting": "inverse_iv_spread_squared_normalized",
+    "bates_bounds": {
+      "kappa": [0.2, 8.0],
+      "theta": [0.005, 0.15],
+      "sigma_v": [0.05, 1.5],
+      "rho": [-0.95, -0.05],
+      "v0": [0.003, 0.15],
+      "lambda_j": [0.01, 2.5],
+      "mu_j": [-0.35, -0.01],
+      "sigma_j": [0.01, 0.30]
+    },
+    "heston_benchmark_bounds": {
+      "kappa": [0.2, 8.0],
+      "theta": [0.005, 0.15],
+      "sigma_v": [0.05, 2.5],
+      "rho": [-0.95, -0.05],
+      "v0": [0.003, 0.15]
+    }
+  },
+  "no_arbitrage_grid": {
+    "maturities": [0.08333333, 0.25, 0.5, 1.0],
+    "uniform_strike_count": 21,
+    "strike_moneyness_range": [0.80, 1.20],
+    "calendar_forward_moneyness_grid": [0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15]
+  },
+  "barrier_mc": {
+    "scheme": "andersen_2008_qe_martingale_corrected_plus_compound_poisson",
+    "psi_c": 1.5,
+    "gamma1": 0.5,
+    "gamma2": 0.5,
+    "steps_per_year": 260,
+    "n_antithetic_pairs": 25000,
+    "seed": 20240328,
+    "control_variate": "european_cos_vanilla_ols",
+    "continuous_monitoring": "diffusive_brownian_bridge_on_zero_jump_steps"
+  },
+  "greeks": {
+    "european_fd_spot_bump_usd": 0.01,
+    "european_vol_parallel_bump": 0.001,
+    "european_lambda_bump": 0.01,
+    "barrier_spot_bump_rel": 0.01,
+    "barrier_vol_parallel_bump": 0.005,
+    "barrier_lambda_bump": 0.05,
+    "vega_definition": "parallel_sqrt_v0_and_sqrt_theta_per_1_vol_point_0p01",
+    "vanna_definition": "d2V_dS_dsigma_par_per_1_usd_and_1_vol_point",
+    "volga_definition": "d2V_dsigma_par2_per_1_vol_point_squared",
+    "jega_definition": "dV_dlambda_j_per_unit_jump_intensity"
+  }
+}

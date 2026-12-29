@@ -1,0 +1,54 @@
+{
+  "barrier_contracts": [
+    {
+      "trade_id": "DOC_6M_DAILY",
+      "maturity_years": 0.5,
+      "strike": 5200.0,
+      "barrier": 4700.0,
+      "direction": "down",
+      "knock_type": "out",
+      "monitor_every_steps": 1,
+      "n_monitoring_dates": 130
+    },
+    {
+      "trade_id": "DIC_6M_DAILY",
+      "maturity_years": 0.5,
+      "strike": 5200.0,
+      "barrier": 4700.0,
+      "direction": "down",
+      "knock_type": "in",
+      "monitor_every_steps": 1,
+      "n_monitoring_dates": 130
+    },
+    {
+      "trade_id": "DOC_1Y_WEEKLY",
+      "maturity_years": 1.0,
+      "strike": 5300.0,
+      "barrier": 4500.0,
+      "direction": "down",
+      "knock_type": "out",
+      "monitor_every_steps": 5,
+      "n_monitoring_dates": 52
+    },
+    {
+      "trade_id": "UOC_1Y_DAILY",
+      "maturity_years": 1.0,
+      "strike": 5100.0,
+      "barrier": 6050.0,
+      "direction": "up",
+      "knock_type": "out",
+      "monitor_every_steps": 1,
+      "n_monitoring_dates": 260
+    }
+  ],
+  "european_audit_options": [
+    {"option_id": "EUR_1M_PUT_95",  "maturity_years": 0.08333333, "strike": 5000.0, "option_type": "put"},
+    {"option_id": "EUR_1M_CALL_ATM","maturity_years": 0.08333333, "strike": 5255.0, "option_type": "call"},
+    {"option_id": "EUR_3M_PUT_90",  "maturity_years": 0.25,       "strike": 4730.0, "option_type": "put"},
+    {"option_id": "EUR_3M_CALL_105","maturity_years": 0.25,       "strike": 5515.0, "option_type": "call"},
+    {"option_id": "EUR_6M_CALL_5200","maturity_years": 0.5,       "strike": 5200.0, "option_type": "call"},
+    {"option_id": "EUR_6M_PUT_5200", "maturity_years": 0.5,       "strike": 5200.0, "option_type": "put"},
+    {"option_id": "EUR_1Y_CALL_5300","maturity_years": 1.0,       "strike": 5300.0, "option_type": "call"},
+    {"option_id": "EUR_1Y_PUT_4500", "maturity_years": 1.0,       "strike": 4500.0, "option_type": "put"}
+  ]
+}
