@@ -1,0 +1,51 @@
+{
+  "valuation_date": "2024-03-28",
+  "fred_diagnostics": {
+    "inner_join_series": ["SOFR", "ECBDFR", "DEXUSEU", "DGS2", "DGS10"],
+    "drop_missing_before_join": true,
+    "diff_window_obs": 252,
+    "std_ddof": 1,
+    "annualization_factor": 252
+  },
+  "curve_conventions": {
+    "pillar_tenors": [0.5, 1.0, 2.0, 3.0, 5.0, 7.0, 10.0, 15.0, 20.0],
+    "business_day_convention": "modified_following_weekends",
+    "schedule_rule": "anniversary_from_valuation_date_clamped_to_month_end_then_modified_following_weekends",
+    "time_coordinate_dc": "ACT/365F",
+    "interpolation": "natural_cubic_spline_on_log_df",
+    "anchor_t0_log_df": 0.0,
+    "bootstrap_solver": "simultaneous_global_root_finding",
+    "curves": {
+      "USD_SOFR_OIS": {"fixed_step_months": 12, "short_stub_0p5y_months": 6, "fixed_dc": "ACT/360", "float_leg": "ois_compounded_telescoping"},
+      "USD_3M_FWD": {"fixed_step_months": 6, "fixed_dc": "30/360", "float_step_months": 3, "float_dc": "ACT/360", "discount_curve": "USD_SOFR_OIS"},
+      "EUR_ESTR_OIS": {"fixed_step_months": 12, "short_stub_0p5y_months": 6, "fixed_dc": "ACT/360", "float_leg": "ois_compounded_telescoping"},
+      "EUR_3M_EURIBOR": {"fixed_step_months": 12, "short_stub_0p5y_months": 6, "fixed_dc": "30E/360", "float_step_months": 3, "float_dc": "ACT/360", "discount_curve": "EUR_ESTR_OIS"},
+      "EUR_USD_CSA": {"instrument": "mtm_resetting_quarterly_eur3m_plus_basis_vs_usd3m_notional_reset_on_usd_leg", "float_step_months": 3, "float_dc": "ACT/360", "usd_discount_curve": "USD_SOFR_OIS", "usd_proj_curve": "USD_3M_FWD", "eur_proj_curve": "EUR_3M_EURIBOR"}
+    }
+  },
+  "risk_conventions": {
+    "quote_bump_bps_central_half": 0.5,
+    "gamma_bump_bps": 1.0,
+    "dv01_scale_per_bps": 1.0,
+    "quote_curve_order": ["USD_SOFR_OIS", "USD_3M_FWD", "EUR_ESTR_OIS", "EUR_3M_EURIBOR", "EURUSD_XCCY_BASIS"],
+    "coupled_rebootstrapping": true,
+    "hedge_notional_solve": "exact_45x45_par_instrument_jacobian_neutralization"
+  },
+  "csa_convexity": {
+    "eur_hw1f_mean_reversion": 0.05,
+    "eur_hw1f_normal_vol": 0.0085,
+    "rho_eur_fx_rule": "minus_fred_rate_fx_corr_252d",
+    "fx_vol_source": "fred_fx_ann_vol_252d",
+    "usd_hw1f_mean_reversion": 0.05,
+    "usd_hw1f_normal_vol_source": "fred_dgs10_normal_vol_252d_decimal",
+    "in_arrears_reference_notional_usd": 20000000.0,
+    "in_arrears_reference_maturity_years": 10.0,
+    "eur_quanto_target_trade_id": "EUR_3M_IRS_10Y_USD_CSA",
+    "ctd_csa_model": {
+      "basis_spread_ou_kappa": 0.15,
+      "basis_spread_normal_vol_bps": 18.0,
+      "quadrature_rule": "gauss_legendre_32_on_0_to_t",
+      "effective_rate_rule": "max_of_eur_estr_and_eur_usd_csa_instantaneous_forwards"
+    }
+  }
+}
