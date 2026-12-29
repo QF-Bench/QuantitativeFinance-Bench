@@ -1,0 +1,39 @@
+{
+  "counterparty": {
+    "name": "CPTY_IG_BBB",
+    "recovery": 0.40,
+    "off_market_5y_cds_running_bps": 100.0,
+    "off_market_5y_cds_notional_usd": 10000000.0,
+    "off_market_5y_cds_buy_protection": true
+  },
+  "own_bank": {
+    "name": "OWN_BANK_A",
+    "recovery": 0.40
+  },
+  "netting_set_swaps": [
+    {
+      "trade_id": "IRS_10Y_PAY",
+      "notional_usd": 50000000.0,
+      "maturity_years": 10.0,
+      "fixed_rate_pct": 3.75,
+      "pay_fixed": true,
+      "coupon_freq": 4
+    },
+    {
+      "trade_id": "IRS_7Y_PAY",
+      "notional_usd": 30000000.0,
+      "maturity_years": 7.0,
+      "fixed_rate_pct": 3.95,
+      "pay_fixed": true,
+      "coupon_freq": 4
+    },
+    {
+      "trade_id": "IRS_5Y_REC",
+      "notional_usd": 25000000.0,
+      "maturity_years": 5.0,
+      "fixed_rate_pct": 4.10,
+      "pay_fixed": false,
+      "coupon_freq": 4
+    }
+  ]
+}
