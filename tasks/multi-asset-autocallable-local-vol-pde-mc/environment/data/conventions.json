@@ -1,0 +1,110 @@
+{
+  "valuation_date": "2024-06-28",
+  "settlement_currency": "EUR",
+  "assets_order": [
+    "AAPL",
+    "MSFT",
+    "JPM"
+  ],
+  "fx_series": "DEXUSEU",
+  "historical_diagnostics": {
+    "window_returns": 252,
+    "ddof": 1,
+    "annualization_factor": 252,
+    "date_filter": "date <= valuation_date",
+    "alignment": "inner_join_valid_dates_dropna_before_returns"
+  },
+  "usd_rate_curve": {
+    "pillars": [
+      {"tenor_years": 0.25, "fred_series": "DGS3MO"},
+      {"tenor_years": 1.0, "fred_series": "DGS1"},
+      {"tenor_years": 2.0, "fred_series": "DGS2"}
+    ],
+    "quote_convention": "semiannual_bond_equivalent_percent",
+    "interpolation": "linear_in_tenor_flat_extrapolation"
+  },
+  "eur_ois_curve": {
+    "ecb_policy_series": "ECBDFR",
+    "par_swap_file": "eur_ois_par_swaps.csv",
+    "discount_interpolation": "log_linear_in_tenor"
+  },
+  "svi_and_dupire": {
+    "quote_file": "equity_option_quotes.csv",
+    "mid_price_rule": "average_of_bid_and_ask",
+    "iv_inversion_model": "black76_on_discrete_dividend_usd_forward",
+    "parameterization": "raw_gatheral_svi",
+    "calibration_weighting": "inverse_iv_spread_squared_on_iv_residuals",
+    "parameter_bounds": {
+      "a": [-0.5, 1.0],
+      "b": [0.0001, 2.0],
+      "rho": [-0.95, 0.95],
+      "m": [-0.5, 0.5],
+      "sigma": [0.02, 2.0]
+    },
+    "time_interpolation": "piecewise_linear_total_variance_in_T",
+    "local_vol_clamp": [0.05, 1.5],
+    "arbitrage_audit_k_grid": {
+      "k_min": -0.75,
+      "k_max": 0.75,
+      "n_points": 301
+    }
+  },
+  "pde_1d": {
+    "scheme": "crank_nicolson",
+    "theta": 0.5,
+    "N_S": 160,
+    "N_t": 160,
+    "vanilla_S_min_mult_S0": 0.2,
+    "vanilla_S_max_mult_S0": 2.5,
+    "down_out_S_min_mult_S0": 0.65,
+    "down_out_S_max_mult_S0": 2.5,
+    "grid_spacing": "uniform_in_S",
+    "upper_call_boundary": "linearity_zero_gamma",
+    "interpolation_at_S0": "cubic_spline",
+    "verification_contracts_T": 2.0,
+    "verification_strike_mult_S0": 1.0,
+    "verification_barrier_mult_S0": 0.65
+  },
+  "monte_carlo": {
+    "n_half_paths": 16000,
+    "n_paths_total": 32000,
+    "n_steps": 160,
+    "steps_per_quarter": 20,
+    "rng_generator": "numpy.random.default_rng",
+    "seed": 20240628,
+    "draw_shape": [16000, 160, 3],
+    "draw_method": "standard_normal",
+    "antithetic_concat": "first_n_half_positive_second_n_half_negated",
+    "local_vol_time_eval": "substep_midpoint",
+    "control_variate_instruments": "eur_quanto_2y_atm_calls_same_paths",
+    "flat_vol_source": "2y_atm_strike_equal_spot_inverted_mid_iv",
+    "brownian_bridge_ki": {
+      "enabled": true,
+      "pre_dividend_bridge_and_post_dividend_endpoint": true
+    },
+    "issuer_cva_lsmc": {
+      "basis_functions": [
+        "1",
+        "W",
+        "W^2",
+        "W^3",
+        "missed_coupons",
+        "ki_hit",
+        "W*ki_hit"
+      ],
+      "clip_nonnegative": true,
+      "regression_subset": "alive_after_observation_m_1_to_7"
+    }
+  },
+  "greeks_crn": {
+    "estimator": "eur_quanto_local_vol_antithetic_pv_eur",
+    "rel_spot_bump": 0.02,
+    "abs_vol_bump": 0.01,
+    "abs_eq_corr_bump": 0.05,
+    "abs_fx_vol_bump": 0.01,
+    "abs_quanto_corr_bump": 0.05,
+    "spot_bump_convention": "sticky_local_vol",
+    "vega_scale_unit": 0.01,
+    "corr_scale_unit": 0.01
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "trade_id": "EUR_QUANTO_WOF_PHOENIX_MEM_AC_2Y_20240628",
+  "valuation_date": "2024-06-28",
+  "settlement_currency": "EUR",
+  "underlying_currency": "USD",
+  "quanto_fx_series": "DEXUSEU",
+  "underlyings": [
+    "AAPL",
+    "MSFT",
+    "JPM"
+  ],
+  "discrete_proportional_dividends": {
+    "AAPL": [
+      {"ex_div_time_years": 0.125, "prop_yield": 0.00125},
+      {"ex_div_time_years": 0.375, "prop_yield": 0.00125},
+      {"ex_div_time_years": 0.625, "prop_yield": 0.00125},
+      {"ex_div_time_years": 0.875, "prop_yield": 0.00125},
+      {"ex_div_time_years": 1.125, "prop_yield": 0.00125},
+      {"ex_div_time_years": 1.375, "prop_yield": 0.00125},
+      {"ex_div_time_years": 1.625, "prop_yield": 0.00125},
+      {"ex_div_time_years": 1.875, "prop_yield": 0.00125}
+    ],
+    "MSFT": [
+      {"ex_div_time_years": 0.15, "prop_yield": 0.00175},
+      {"ex_div_time_years": 0.4, "prop_yield": 0.00175},
+      {"ex_div_time_years": 0.65, "prop_yield": 0.00175},
+      {"ex_div_time_years": 0.9, "prop_yield": 0.00175},
+      {"ex_div_time_years": 1.15, "prop_yield": 0.00175},
+      {"ex_div_time_years": 1.4, "prop_yield": 0.00175},
+      {"ex_div_time_years": 1.65, "prop_yield": 0.00175},
+      {"ex_div_time_years": 1.9, "prop_yield": 0.00175}
+    ],
+    "JPM": [
+      {"ex_div_time_years": 0.075, "prop_yield": 0.006},
+      {"ex_div_time_years": 0.325, "prop_yield": 0.006},
+      {"ex_div_time_years": 0.575, "prop_yield": 0.006},
+      {"ex_div_time_years": 0.825, "prop_yield": 0.006},
+      {"ex_div_time_years": 1.075, "prop_yield": 0.006},
+      {"ex_div_time_years": 1.325, "prop_yield": 0.006},
+      {"ex_div_time_years": 1.575, "prop_yield": 0.006},
+      {"ex_div_time_years": 1.825, "prop_yield": 0.006}
+    ]
+  },
+  "notional_eur": 1000000.0,
+  "maturity_years": 2.0,
+  "observation_dates_years": [
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+  ],
+  "autocall_barriers": [
+    1.0,
+    1.0,
+    0.975,
+    0.975,
+    0.95,
+    0.95,
+    0.925,
+    0.925
+  ],
+  "coupon_barrier": 0.75,
+  "coupon_rate_quarterly": 0.0275,
+  "memory_coupon": true,
+  "knock_in_barrier": 0.65,
+  "knock_in_strike": 1.0,
+  "knock_in_monitoring": "discrete_substeps_and_continuous_brownian_bridge",
+  "issuer_credit": {
+    "issuer_hazard_rate": 0.012,
+    "issuer_recovery": 0.4,
+    "recovery_convention": "recovery_of_market_value"
+  }
+}
