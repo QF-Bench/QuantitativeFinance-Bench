@@ -1,0 +1,66 @@
+{
+  "valuation_date": "2024-03-28",
+  "fred_diagnostics": {
+    "inner_join_series": ["SOFR", "DGS2", "DGS10", "BAA10Y"],
+    "drop_missing_before_join": true,
+    "diff_window_obs": 252,
+    "std_ddof": 1,
+    "annualization_factor": 252
+  },
+  "ois_curve": {
+    "bootstrap_method": "sequential_par_swap_bootstrap",
+    "interpolation": "log_linear_discount_factor",
+    "fixed_leg_freq": 2,
+    "fixed_leg_dt": 0.5,
+    "extrapolation": "flat_zero_rate"
+  },
+  "hw1f_calibration": {
+    "method": "jamshidian_1989_atm_swaptions",
+    "swaption_underlying_freq": 2,
+    "swaption_quote_type": "bachelier_normal_vol_bps",
+    "bounds_a": [0.005, 0.25],
+    "bounds_sigma": [0.002, 0.030],
+    "objective": "equal_weighted_normal_vol_bps_least_squares"
+  },
+  "cds_bootstrap": {
+    "hazard_model": "piecewise_constant_on_cds_pillars",
+    "coupon_freq": 4,
+    "accrual_dc_scale": 1.0138888888888888,
+    "accrual_dc_formula": "365_over_360",
+    "protection_integration": "exact_continuous_over_union_of_ois_cds_coupon_knots",
+    "accrued_on_default": "exact_continuous_integration_by_parts"
+  },
+  "xva_model": {
+    "cir_cpty": {"kappa": 0.50, "theta": 0.009, "sigma": 0.085, "y0": 0.009},
+    "cir_own": {"kappa": 0.50, "theta": 0.004, "sigma": 0.055, "y0": 0.004},
+    "base_rho_r_c": 0.60,
+    "base_rho_r_b": 0.20,
+    "base_rho_c_b": 0.50,
+    "wwr_sweep_rho_r_c": [-0.5, 0.0, 0.4, 0.6, 0.75],
+    "horizon_years": 10.0,
+    "mc_steps_per_year": 12,
+    "exposure_monitoring_freq": 4,
+    "n_antithetic_pairs": 20000,
+    "seed": 20240328,
+    "analytic_rho0_gh_nodes": 64,
+    "bilateral_ftd_rule": "trapezoidal_other_party_survival",
+    "vm_csa": {
+      "threshold_cpty_usd": 1000000.0,
+      "threshold_own_usd": 1000000.0,
+      "mta_usd": 250000.0,
+      "mpor_months": 1,
+      "initial_collateral_usd": 0.0,
+      "margin_call_freq": 12,
+      "intra_quarter_swap_valuation": "exact_pathwise_reset_dirty_mtm"
+    }
+  },
+  "risk_conventions": {
+    "cds_cs01_bump_bps": 1.0,
+    "ois_dv01_bump_bps": 1.0,
+    "swaption_vega_bump_bps": 1.0,
+    "bump_direction": "forward_plus_1bp_crn_rebootstrap",
+    "recalibrate_hw1f_on_ois_bump": false,
+    "recalibrate_hw1f_on_swaption_vega_bump": true,
+    "jtd_hedge_tenor_years": 5.0
+  }
+}
