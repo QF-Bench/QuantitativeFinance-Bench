@@ -1,0 +1,97 @@
+{
+  "trades": [
+    {
+      "trade_id": "USD_SOFR_OIS_7Y_PAY",
+      "instrument_type": "ois_swap",
+      "ccy": "USD",
+      "csa_ccy": "USD",
+      "notional": 25000000.0,
+      "maturity_years": 7.0,
+      "pay_fixed": true,
+      "fixed_rate_pct": 4.25,
+      "fixed_step_months": 12,
+      "fixed_dc": "ACT/360"
+    },
+    {
+      "trade_id": "USD_3M_IRS_10Y_REC",
+      "instrument_type": "single_ccy_3m_irs",
+      "ccy": "USD",
+      "csa_ccy": "USD",
+      "notional": 20000000.0,
+      "maturity_years": 10.0,
+      "pay_fixed": false,
+      "fixed_rate_pct": 4.60,
+      "fixed_step_months": 6,
+      "fixed_dc": "30/360",
+      "float_step_months": 3,
+      "float_dc": "ACT/360"
+    },
+    {
+      "trade_id": "USD_3M_SOFR_BASIS_5Y",
+      "instrument_type": "usd_3m_sofr_basis_swap",
+      "ccy": "USD",
+      "csa_ccy": "USD",
+      "notional": 50000000.0,
+      "maturity_years": 5.0,
+      "receive_3m_pay_sofr_plus_spread": true,
+      "sofr_spread_bps": 18.0,
+      "sofr_step_months": 12,
+      "sofr_dc": "ACT/360",
+      "float_step_months": 3,
+      "float_dc": "ACT/360"
+    },
+    {
+      "trade_id": "EUR_3M_IRS_10Y_USD_CSA",
+      "instrument_type": "single_ccy_3m_irs",
+      "ccy": "EUR",
+      "csa_ccy": "USD",
+      "notional": 20000000.0,
+      "maturity_years": 10.0,
+      "pay_fixed": false,
+      "fixed_rate_pct": 3.10,
+      "fixed_step_months": 12,
+      "fixed_dc": "30E/360",
+      "float_step_months": 3,
+      "float_dc": "ACT/360"
+    },
+    {
+      "trade_id": "EUR_3M_IRS_5Y_EUR_CSA",
+      "instrument_type": "single_ccy_3m_irs",
+      "ccy": "EUR",
+      "csa_ccy": "EUR",
+      "notional": 25000000.0,
+      "maturity_years": 5.0,
+      "pay_fixed": true,
+      "fixed_rate_pct": 3.25,
+      "fixed_step_months": 12,
+      "fixed_dc": "30E/360",
+      "float_step_months": 3,
+      "float_dc": "ACT/360"
+    },
+    {
+      "trade_id": "EURUSD_CN_XCCY_10Y",
+      "instrument_type": "eurusd_cn_xccy_basis_swap",
+      "ccy": "USD",
+      "csa_ccy": "USD",
+      "notional_eur": 20000000.0,
+      "notional_usd": 21602000.0,
+      "maturity_years": 10.0,
+      "receive_usd_pay_eur": true,
+      "eur_spread_bps": -12.0,
+      "float_step_months": 3,
+      "float_dc": "ACT/360"
+    },
+    {
+      "trade_id": "EURUSD_MTM_XCCY_10Y",
+      "instrument_type": "eurusd_mtm_xccy_basis_swap",
+      "ccy": "USD",
+      "csa_ccy": "USD",
+      "notional_eur": 20000000.0,
+      "maturity_years": 10.0,
+      "receive_usd_pay_eur": true,
+      "eur_spread_bps": -12.0,
+      "float_step_months": 3,
+      "float_dc": "ACT/360"
+    }
+  ]
+}
